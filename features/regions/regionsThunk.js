@@ -3,8 +3,8 @@ import axios from 'axios';
 import { API_URL } from 'react-native-dotenv';
 import { getToken } from '../../utils/tokenManager';
 
-export const fetchRegions = createAsyncThunk(
-  'regions/fetchRegions',
+export const fetchRegionsCreatorFn = createAsyncThunk(
+  'regions/FETCH_REGIONS',
   async (_, { rejectWithValue }) => {
     try {
       const headers = { Authorization: await getToken() };
@@ -19,3 +19,19 @@ export const fetchRegions = createAsyncThunk(
     }
   }
 );
+
+export const fetchRegions = () => {
+  function createOfflineThunk() {
+    const forOffline = fetchRegionsCreatorFn();
+    return Object.assign(forOffline, fetchRegionsCreatorFn, {
+      interceptInOffline: true,
+      meta: {
+        ...(fetchRegionsCreatorFn.meta || {}),
+        name: 'fetchRegions',
+        retry: true,
+        args: [],
+      },
+    });
+  }
+  return createOfflineThunk();
+};

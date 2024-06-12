@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchRegions } from './regionsThunk';
+import { fetchRegionsCreatorFn } from './regionsThunk';
 
 const initialState = {
   regions: null,
@@ -12,15 +12,15 @@ const regionsSlice = createSlice({
   initialState,
   extraReducers: (builder) => {
     builder
-      .addCase(fetchRegions.pending, (state) => {
+      .addCase(fetchRegionsCreatorFn.pending, (state) => {
         state.loading = true;
         state.errorMessage = '';
       })
-      .addCase(fetchRegions.fulfilled, (state, action) => {
+      .addCase(fetchRegionsCreatorFn.fulfilled, (state, action) => {
         state.regions = action.payload;
         state.loading = false;
       })
-      .addCase(fetchRegions.rejected, (state, action) => {
+      .addCase(fetchRegionsCreatorFn.rejected, (state, action) => {
         state.loading = false;
         state.errorMessage = action.payload;
       });

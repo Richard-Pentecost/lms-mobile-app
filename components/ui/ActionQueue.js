@@ -4,8 +4,8 @@ import { getNetworkActionQueue } from '../../features/randomNames/randomNamesSli
 
 const ActionQueue = () => {
   const actionQueue = useSelector(getNetworkActionQueue);
-  console.log('*********** ACTION QUEUE **********');
-  console.log(actionQueue);
+  // console.log('*********** ACTION QUEUE **********');
+  // console.log(actionQueue);
   return (
     <>
       <Text>Action Queue:</Text>

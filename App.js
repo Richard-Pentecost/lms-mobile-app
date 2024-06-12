@@ -13,10 +13,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { persistor, store } from './app/store';
+import ConnectivityDot from './components/ui/ConnectivityDot';
 import IconButton from './components/ui/IconButton';
 import { Colours } from './constants/colours';
 import { authenticateUser, logoutUser } from './features/auth/authSlice';
 import { fetchActiveFarms } from './features/farms/farmsThunk';
+import { getConnectivityStatus } from './features/randomNames/randomNamesSlice';
 import { fetchRegions } from './features/regions/regionsThunk';
 import AddDataScreen from './screens/AddDataScreen';
 import DataScreen from './screens/DataScreen';
@@ -44,6 +46,7 @@ const LoginStack = () => {
 };
 
 const AuthenticatedStack = ({ toggle, toggleHandler }) => {
+  const connected = useSelector(getConnectivityStatus);
   const dispatch = useDispatch();
 
   const logoutHandler = () => {
@@ -60,6 +63,7 @@ const AuthenticatedStack = ({ toggle, toggleHandler }) => {
       screenOptions={{
         headerRight: () => (
           <>
+            <ConnectivityDot connected={connected} />
             <Toggle
               on={toggle}
               onPress={toggleHandler}

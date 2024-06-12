@@ -2,6 +2,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useEffect, useState } from 'react';
 import { Button, Div } from 'react-native-magnus';
 import { useDispatch, useSelector } from 'react-redux';
+import ToastManager, { Toast } from 'toastify-react-native';
 import { persistor } from '../app/store';
 import FarmList from '../components/Farms/FarmList';
 import ActionQueue from '../components/ui/ActionQueue';
@@ -33,6 +34,16 @@ const HomeScreen = () => {
       dispatch(clearSelectedFarm());
     }, [dispatch, clearSelectedFarm])
   );
+
+  const showToast = () => {
+    console.log('***** show toast ******');
+    Toast.success('On the home screen');
+  };
+
+  useEffect(() => {
+    console.log('**** show toast use effect ****');
+    showToast();
+  }, []);
   const getFarmsHandler = () => {
     console.log('getFarmsHandler');
     dispatch(fetchActiveFarms());
@@ -59,6 +70,7 @@ const HomeScreen = () => {
   return (
     <Div px={25}>
       <InternetConnectionBanner />
+      <ToastManager position={0} />
       <SearchBar searchValue={search} setSearchValue={setSearch} />
       {regions && (
         <FilterSortPanel

@@ -65,8 +65,8 @@ const comparisonFn = (action, actionQueue) => {
   if (typeof action === 'function') {
     return actionQueue.find((queued) => {
       return (
-        action.meta.name === queued.meta.name &&
-        action.meta.args.id === queued.meta.args.id
+        action.meta.name === queued.meta?.name &&
+        action.meta.args.id === queued.meta?.args.id
       );
     });
   }
