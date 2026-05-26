@@ -6,6 +6,7 @@ const initialState = {
   loading: false,
   errorMessage: '',
   addDataSuccess: false,
+  pendingData: [],
 };
 
 const dataSlice = createSlice({
@@ -19,6 +20,10 @@ const dataSlice = createSlice({
     clearSuccessFlag: (state) => {
       state.addDataSuccess = false;
     },
+    addPendingData: (state, action) => {
+      state.pendingData.push(action.payload);
+    },
+    removePendingData: (state, action) => {},
   },
   extraReducers: (builder) => {
     builder
@@ -32,6 +37,7 @@ const dataSlice = createSlice({
         console.log('state:', state);
         console.log('action:', action);
         console.log('action.payload:', action.payload);
+        state.addDataSuccess = true;
       })
       .addCase(addDataCreatorFn.pending, (state) => {
         state.loading = true;
