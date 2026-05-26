@@ -1,5 +1,4 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { API_URL } from 'react-native-dotenv';
 import { getToken } from '../../utils/tokenManager';
 
@@ -7,11 +6,11 @@ export const fetchActiveFarmsCreatorFn = createAsyncThunk(
   'farms/FETCH_ACTIVE_FARMS',
   async (_, { rejectWithValue }) => {
     try {
-      const headers = { Authorization: await getToken() };
-      const { data: farms } = await axios.get(`${API_URL}/farms/active`, {
-        headers,
+      const response = await fetch(`${API_URL}/farms/active`, {
+        headers: { Authorization: await getToken() },
       });
-
+      if (!response.ok) throw new Error('Failed to fetch farms');
+      const farms = await response.json();
       return farms;
     } catch (err) {
       console.error('ERROR:', err);

@@ -1,5 +1,4 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { API_URL } from 'react-native-dotenv';
 import { getToken } from '../../utils/tokenManager';
 
@@ -9,12 +8,15 @@ export const addDataCreatorFn = createAsyncThunk(
     try {
       const previousDataUuid = previousData.length > 0 && previousData[0].uuid;
       const { farmFk: farmId } = data;
-      const headers = { Authorization: await getToken() };
-      await axios.post(
-        `${API_URL}/farms/${farmId}/data`,
-        { data, previousDataUuid },
-        { headers }
-      );
+      const response = await fetch(`${API_URL}/farms/${farmId}/data`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: await getToken(),
+        },
+        body: JSON.stringify({ data, previousDataUuid }),
+      });
+      if (!response.ok) throw new Error('Failed to add data');
       return;
     } catch (error) {
       console.error(error);
@@ -45,12 +47,18 @@ export const updateDataCreatorFn = createAsyncThunk(
     const previousDataUuid = previousData?.uuid;
     try {
       const { farmFk: farmId } = data;
-      const headers = { Authorization: await getToken() };
-      await axios.patch(
+      const response = await fetch(
         `${API_URL}/farms/${farmId}/data/${dataId}`,
-        { data, previousDataUuid },
-        { headers }
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: await getToken(),
+          },
+          body: JSON.stringify({ data, previousDataUuid }),
+        }
       );
+      if (!response.ok) throw new Error('Failed to update data');
       return;
     } catch (error) {
       console.error(error);
@@ -75,35 +83,18 @@ export const updateData = (data) => {
   return createOfflineThunk();
 };
 
-// export const updateData = createAsyncThunk(
-//   'data/UPDATE_DATA',
-//   async ({ data, dataId, previousData }, { rejectWithValue }) => {
-//     const previousDataUuid = previousData?.uuid;
-
-//     try {
-//       const { farmFk: farmId } = data;
-//       const headers = { Authorization: await getToken() };
-//       await axios.patch(
-//         `${API_URL}/farms/${farmId}/data/${dataId}`,
-//         { data, previousDataUuid },
-//         { headers }
-//       );
-//       return;
-//     } catch (err) {
-//       console.error('ERROR:', err);
-//       return rejectWithValue('There was an error updating data');
-//     }
-//   }
-// );
-
 export const deleteData = createAsyncThunk(
   'data/DELETE_DATA',
   async ({ farmId, dataId }, { rejectWithValue }) => {
     try {
-      const headers = { Authorization: await getToken() };
-      await axios.delete(`${API_URL}/farms/${farmId}/data/${dataId}`, {
-        headers,
-      });
+      const response = await fetch(
+        `${API_URL}/farms/${farmId}/data/${dataId}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: await getToken() },
+        }
+      );
+      if (!response.ok) throw new Error('Failed to delete data');
       return;
     } catch (error) {
       console.error(error);

@@ -1,5 +1,4 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { API_URL } from 'react-native-dotenv';
 import { getToken } from '../../utils/tokenManager';
 
@@ -7,11 +6,11 @@ export const fetchRegionsCreatorFn = createAsyncThunk(
   'regions/FETCH_REGIONS',
   async (_, { rejectWithValue }) => {
     try {
-      const headers = { Authorization: await getToken() };
-      const { data: regions } = await axios.get(`${API_URL}/regions`, {
-        headers,
+      const response = await fetch(`${API_URL}/regions`, {
+        headers: { Authorization: await getToken() },
       });
-
+      if (!response.ok) throw new Error('Failed to fetch regions');
+      const regions = await response.json();
       return regions;
     } catch (err) {
       console.error('ERROR:', err);
