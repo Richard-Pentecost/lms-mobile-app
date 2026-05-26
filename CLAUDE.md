@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-React Native mobile app built with Expo (SDK 52) for farm data management. Supports offline-first data entry with action queuing and automatic sync.
+React Native mobile app built with Expo (SDK 56), React 19, and React Native 0.85 for farm data management. Supports offline-first data entry with action queuing and automatic sync. Requires Node >= 20 (see `.nvmrc`).
 
 ## Commands
 
