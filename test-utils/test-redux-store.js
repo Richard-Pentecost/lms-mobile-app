@@ -3,13 +3,15 @@ import { render } from '@testing-library/react-native';
 import { Provider } from 'react-redux';
 import authReducer from '../features/auth/authSlice';
 
+const networkReducer = (state = { isConnected: true, actionQueue: [] }) => state;
+
 export function renderWithProviders(
   ui,
   {
     preloadedState = {},
     // Automatically create a store instance if no store was passed in
     store = configureStore({
-      reducer: { authState: authReducer },
+      reducer: { authState: authReducer, network: networkReducer },
       preloadedState,
     }),
     ...renderOptions
