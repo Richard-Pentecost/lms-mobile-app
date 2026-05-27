@@ -27,16 +27,8 @@ const dataSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(offlineActionTypes.CONNECTION_CHANGE, (state, action) => {
-        console.log('**** OFFLINE ACTION TYPES - CONNECTION_CHANGE ****');
-        console.log('state:', state);
-        console.log('action:', action);
-      })
-      .addCase(offlineActionTypes.FETCH_OFFLINE_MODE, (state, action) => {
-        console.log('**** OFFLINE ACTION TYPES - FETCH_OFFLINE_MODE ****');
-        console.log('state:', state);
-        console.log('action:', action);
-        console.log('action.payload:', action.payload);
+      .addCase(offlineActionTypes.CONNECTION_CHANGE, () => {})
+      .addCase(offlineActionTypes.FETCH_OFFLINE_MODE, (state) => {
         state.addDataSuccess = true;
       })
       .addCase(addDataCreatorFn.pending, (state) => {

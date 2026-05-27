@@ -1,13 +1,15 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { API_URL } from 'react-native-dotenv';
-import { getToken } from '../../utils/tokenManager';
+import { getValidToken } from '../../utils/tokenManager';
 
 export const fetchActiveFarmsCreatorFn = createAsyncThunk(
   'farms/FETCH_ACTIVE_FARMS',
   async (_, { rejectWithValue }) => {
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const response = await fetch(`${API_URL}/farms/active`, {
-        headers: { Authorization: await getToken() },
+        headers: { Authorization: token },
       });
       if (!response.ok) throw new Error('Failed to fetch farms');
       const farms = await response.json();

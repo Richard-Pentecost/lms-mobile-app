@@ -1,18 +1,20 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { API_URL } from 'react-native-dotenv';
-import { getToken } from '../../utils/tokenManager';
+import { getValidToken } from '../../utils/tokenManager';
 
 export const addDataCreatorFn = createAsyncThunk(
   'data/ADD_DATA',
   async ({ data, previousData }, { rejectWithValue }) => {
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const previousDataUuid = previousData.length > 0 && previousData[0].uuid;
       const { farmFk: farmId } = data;
       const response = await fetch(`${API_URL}/farms/${farmId}/data`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: await getToken(),
+          Authorization: token,
         },
         body: JSON.stringify({ data, previousDataUuid }),
       });
@@ -32,9 +34,9 @@ export const addData = (data) => {
       interceptInOffline: true,
       meta: {
         ...(addDataCreatorFn.meta || {}),
-        name: 'addData' + Math.random(),
+        name: 'addData',
         retry: true,
-        args: [],
+        args: [data],
       },
     });
   }
@@ -46,6 +48,8 @@ export const updateDataCreatorFn = createAsyncThunk(
   async ({ data, dataId, previousData }, { rejectWithValue }) => {
     const previousDataUuid = previousData?.uuid;
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const { farmFk: farmId } = data;
       const response = await fetch(
         `${API_URL}/farms/${farmId}/data/${dataId}`,
@@ -53,7 +57,7 @@ export const updateDataCreatorFn = createAsyncThunk(
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: await getToken(),
+            Authorization: token,
           },
           body: JSON.stringify({ data, previousDataUuid }),
         }
@@ -74,9 +78,9 @@ export const updateData = (data) => {
       interceptInOffline: true,
       meta: {
         ...(updateDataCreatorFn.meta || {}),
-        name: 'updateData' + Math.random(),
+        name: 'updateData',
         retry: true,
-        args: [],
+        args: [data],
       },
     });
   }
@@ -87,11 +91,13 @@ export const deleteData = createAsyncThunk(
   'data/DELETE_DATA',
   async ({ farmId, dataId }, { rejectWithValue }) => {
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const response = await fetch(
         `${API_URL}/farms/${farmId}/data/${dataId}`,
         {
           method: 'DELETE',
-          headers: { Authorization: await getToken() },
+          headers: { Authorization: token },
         }
       );
       if (!response.ok) throw new Error('Failed to delete data');
