@@ -1,6 +1,6 @@
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Div, Text } from 'react-native-magnus';
+import { StyleSheet, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import EditDataModal from '../components/Farm/EditDataModal';
 import Table from '../components/Farm/Table';
@@ -47,7 +47,7 @@ const DataScreen = ({ route }) => {
   };
 
   return (
-    <Div py={25}>
+    <View style={styles.container}>
       <EditDataModal
         products={farm.products}
         farmId={farm.uuid}
@@ -58,19 +58,35 @@ const DataScreen = ({ route }) => {
       />
       <Header>Data</Header>
 
-      <Div px={10} mt={25}>
+      <View style={styles.content}>
         {farm.data?.length > 0 ? (
           <Table data={farm.data} farmId={farm.uuid} openModal={openModal} />
         ) : (
-          <Div alignItems="center" pt={50}>
-            <Text fontWeight="bold" fontSize="xl">
-              No data found
-            </Text>
-          </Div>
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyText}>No data found</Text>
+          </View>
         )}
-      </Div>
-    </Div>
+      </View>
+    </View>
   );
 };
 
 export default DataScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 25,
+  },
+  content: {
+    paddingHorizontal: 10,
+    marginTop: 25,
+  },
+  emptyState: {
+    alignItems: 'center',
+    paddingTop: 50,
+  },
+  emptyText: {
+    fontWeight: 'bold',
+    fontSize: 18,
+  },
+});

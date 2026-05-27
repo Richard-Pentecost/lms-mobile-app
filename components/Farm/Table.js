@@ -1,6 +1,5 @@
 import dayjs from 'dayjs';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button } from 'react-native-magnus';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { DataTable } from 'react-native-paper';
 import { useDispatch } from 'react-redux';
 import { dataTableHeadings } from '../../constants/dataTableConstants';
@@ -32,13 +31,9 @@ const Table = ({ data, farmId, openModal }) => {
       openModal(rowData, previousData);
     };
 
-    // onPressHandler = () => {
-    //   dispatch(deleteData({ farmId, dataId: rowData.uuid }));
-    // };
-
     return (
       <DataTable.Row key={index} testID={`Row-${index}`}>
-        <Button block bg="white" p="none" onPress={onPressHandler}>
+        <Pressable style={styles.rowButton} onPress={onPressHandler}>
           {objectKeys.map((key, i) => {
             if (key.toLowerCase().includes('date')) {
               return (
@@ -58,7 +53,7 @@ const Table = ({ data, farmId, openModal }) => {
               </DataTable.Cell>
             );
           })}
-        </Button>
+        </Pressable>
       </DataTable.Row>
     );
   });
@@ -94,6 +89,10 @@ const styles = StyleSheet.create({
   table: {
     backgroundColor: 'white',
   },
+  rowButton: {
+    flexDirection: 'row',
+    flex: 1,
+  },
   cell: {
     width: 80,
     justifyContent: 'center',
@@ -101,8 +100,5 @@ const styles = StyleSheet.create({
   commentCell: {
     width: 200,
     justifyContent: 'center',
-  },
-  deleteIcon: {
-    alignItems: 'center',
   },
 });

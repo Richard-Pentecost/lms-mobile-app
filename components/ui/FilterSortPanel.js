@@ -1,82 +1,98 @@
-import { useRef } from 'react';
-import { Button, Pressable, StyleSheet } from 'react-native';
-import { Div, Dropdown, Icon, Text } from 'react-native-magnus';
+import { FontAwesome } from '@expo/vector-icons';
+import { useState } from 'react';
+import { Button, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Menu } from 'react-native-paper';
 import { Colours } from '../../constants/colours';
 
 const FilterSortPanel = ({ regions, region, setRegion }) => {
-  const dropdownRef = useRef();
+  const [menuVisible, setMenuVisible] = useState(false);
 
   return (
-    <Div row pt={10} justifyContent="space-between" alignItems="center">
-      <Pressable
-        style={(({ pressed }) => pressed && styles.pressed, styles.filter)}
-        onPress={() => !region && dropdownRef.current?.open()}
-      >
-        <Div row>
-          <Text fontWeight="bold" fontSize="xl" my={4}>
-            {region ? `Filtering by ${region} region` : 'Filter'}
-          </Text>
-          {!region && (
-            <Icon
-              testID="caret-down-icon"
-              name="caret-down"
-              fontFamily="FontAwesome"
-              size={16}
-              color={Colours.grey900}
-              ml={5}
-            />
-          )}
-        </Div>
-      </Pressable>
-      {region && (
-        <Div justifyContent="center">
-          <Button title="Clear filter" onPress={() => setRegion('')}></Button>
-        </Div>
-      )}
-      <Dropdown
-        ref={dropdownRef}
-        testID="dropdown"
-        title={
-          <Text
-            mx="xl"
-            color="gray900"
-            fontWeight="bold"
-            fontSize="2xl"
-            pb="lg"
+    <View style={styles.container}>
+      <Menu
+        visible={menuVisible}
+        onDismiss={() => setMenuVisible(false)}
+        anchor={
+          <Pressable
+            style={styles.filter}
+            onPress={() => !region && setMenuVisible(true)}
           >
-            Select region
-          </Text>
+            <View style={styles.filterRow}>
+              <Text style={styles.filterText}>
+                {region ? `Filtering by ${region} region` : 'Filter'}
+              </Text>
+              {!region && (
+                <FontAwesome
+                  testID="caret-down-icon"
+                  name="caret-down"
+                  size={16}
+                  color={Colours.grey900}
+                  style={styles.caretIcon}
+                />
+              )}
+            </View>
+          </Pressable>
         }
-        mt="md"
-        pb="xl"
-        showSwipeIndicator={true}
-        roundedTop="xl"
       >
-        {regions.map((region) => (
-          <Dropdown.Option
+        <View style={styles.menuHeader}>
+          <Text style={styles.menuTitle}>Select region</Text>
+        </View>
+        {regions.map((r) => (
+          <Menu.Item
             testID="dropdown-option"
-            key={region.regionName}
-            py="lg"
-            px="xl"
-            block
-            onPress={() => setRegion(region.regionName)}
-          >
-            {region.regionName}
-          </Dropdown.Option>
+            key={r.regionName}
+            title={r.regionName}
+            onPress={() => {
+              setRegion(r.regionName);
+              setMenuVisible(false);
+            }}
+          />
         ))}
-      </Dropdown>
-    </Div>
+      </Menu>
+      {region && (
+        <View style={styles.clearWrapper}>
+          <Button title="Clear filter" onPress={() => setRegion('')} />
+        </View>
+      )}
+    </View>
   );
 };
 
 export default FilterSortPanel;
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    paddingTop: 10,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   filter: {
     paddingVertical: 5,
     paddingRight: 10,
   },
-  pressed: {
-    opacity: 0.25,
+  filterRow: {
+    flexDirection: 'row',
+  },
+  filterText: {
+    fontWeight: 'bold',
+    fontSize: 18,
+    marginVertical: 4,
+  },
+  caretIcon: {
+    marginLeft: 5,
+    marginTop: 6,
+  },
+  clearWrapper: {
+    justifyContent: 'center',
+  },
+  menuHeader: {
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+  },
+  menuTitle: {
+    color: Colours.grey900,
+    fontWeight: 'bold',
+    fontSize: 20,
   },
 });

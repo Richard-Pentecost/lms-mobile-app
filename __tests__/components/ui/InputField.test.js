@@ -76,10 +76,10 @@ describe('InputField', () => {
     expect(screen.getByText('There is an error')).toBeTruthy();
   });
 
-  it('should call the handleBlur function when the input is pressed', () => {
+  it('should call the handleBlur function when the input loses focus', () => {
     setup();
 
-    fireEvent.press(screen.getByTestId('field-input'));
+    fireEvent(screen.getByTestId('field-input'), 'blur');
 
     expect(handleBlurMock).toHaveBeenCalledWith('field');
   });

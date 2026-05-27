@@ -1,5 +1,8 @@
-import { Div, Icon, Text } from 'react-native-magnus';
+import { FontAwesome, Feather, Ionicons } from '@expo/vector-icons';
+import { StyleSheet, Text, View } from 'react-native';
 import { Colours } from '../../constants/colours';
+
+const iconSets = { FontAwesome, Feather, Ionicons };
 
 const ListItem = ({
   icon,
@@ -8,37 +11,61 @@ const ListItem = ({
   bottomBorder = true,
   children,
 }) => {
+  const IconComponent = iconSets[iconLibrary] || FontAwesome;
   return (
-    <Div
-      row
-      alignItems="center"
-      px={16}
-      py={10}
-      borderBottomWidth={bottomBorder && 1}
-      borderColor={'#eee'}
+    <View
+      style={[styles.container, bottomBorder && styles.border]}
       testID={`${label}-container`}
     >
-      <Div row alignItems="center" flex={1}>
-        <Div mr={15}>
-          <Icon
+      <View style={styles.left}>
+        <View style={styles.iconWrapper}>
+          <IconComponent
             testID="icon"
             name={icon}
-            fontSize={20}
-            fontFamily={iconLibrary}
+            size={20}
             color={Colours.grey100}
           />
-        </Div>
-        <Div>
-          <Text fontSize="lg">{label}</Text>
-        </Div>
-      </Div>
-      <Div flex={1}>
-        <Text textAlign="right" fontSize="lg">
-          {children}
-        </Text>
-      </Div>
-    </Div>
+        </View>
+        <View>
+          <Text style={styles.label}>{label}</Text>
+        </View>
+      </View>
+      <View style={styles.right}>
+        <Text style={styles.value}>{children}</Text>
+      </View>
+    </View>
   );
 };
 
 export default ListItem;
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  border: {
+    borderBottomWidth: 1,
+    borderColor: '#eee',
+  },
+  left: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  iconWrapper: {
+    marginRight: 15,
+  },
+  label: {
+    fontSize: 16,
+  },
+  right: {
+    flex: 1,
+  },
+  value: {
+    textAlign: 'right',
+    fontSize: 16,
+  },
+});

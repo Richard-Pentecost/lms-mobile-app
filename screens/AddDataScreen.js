@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Div } from 'react-native-magnus';
+import { StyleSheet, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import DataForm from '../components/Farm/DataForm';
 import Header from '../components/ui/Header';
@@ -32,11 +32,17 @@ const AddDataScreen = ({ navigation }) => {
   }, [dispatch, addDataSuccess, navigation]);
 
   return (
-    <Div py={25}>
+    <View style={styles.container}>
       <Header>Add Data</Header>
       <DataForm products={farm.products} handleSubmit={addDataHandler} />
-    </Div>
+    </View>
   );
 };
 
 export default AddDataScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 25,
+  },
+});

@@ -4,8 +4,9 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  View,
 } from 'react-native';
-import { Button, Div } from 'react-native-magnus';
+import { Button } from 'react-native-paper';
 import { Colours } from '../../constants/colours';
 import { dataValidator } from '../../utils/formValidators';
 import ActionQueue from '../ui/ActionQueue';
@@ -43,7 +44,7 @@ const DataForm = ({ products, handleSubmit, data }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={10}
       >
-        <Div px={25}>
+        <View style={styles.formContent}>
           <DatePicker
             date={formik.values.date}
             errors={formik.errors.date}
@@ -139,18 +140,18 @@ const DataForm = ({ products, handleSubmit, data }) => {
             noOfLines={4}
           />
           <Button
-            block
-            py="lg"
-            my="xl"
-            bg={Colours.green700}
+            mode="contained"
+            buttonColor={Colours.green700}
+            style={styles.submitButton}
+            contentStyle={styles.submitButtonContent}
             onPress={formik.handleSubmit}
           >
             {data ? 'Update data' : 'Add data'}
           </Button>
-        </Div>
-        <Div alignItems="center">
+        </View>
+        <View style={styles.queueContainer}>
           <ActionQueue />
-        </Div>
+        </View>
       </KeyboardAvoidingView>
     </ScrollView>
   );
@@ -161,5 +162,18 @@ export default DataForm;
 const styles = StyleSheet.create({
   container: {
     marginVertical: 10,
+  },
+  formContent: {
+    paddingHorizontal: 25,
+  },
+  submitButton: {
+    marginVertical: 24,
+    borderRadius: 6,
+  },
+  submitButtonContent: {
+    paddingVertical: 8,
+  },
+  queueContainer: {
+    alignItems: 'center',
   },
 });

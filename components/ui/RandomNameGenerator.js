@@ -1,5 +1,5 @@
-import { FlatList } from 'react-native';
-import { Button, Div, Text } from 'react-native-magnus';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { Button } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import { getRandomUserEmail } from '../../features/randomNames/randomNamesSlice';
 import { fetchRandomName } from '../../features/randomNames/randomNamesThunk';
@@ -10,32 +10,50 @@ const RandomNameGenerator = () => {
   const DATA = useSelector(getRandomUserEmail);
 
   const buttonClickHandler = () => {
-    console.log('Generate Random Data button clicked!');
     dispatch(fetchRandomName());
   };
 
   const Item = ({ title }) => (
-    <Div p={20} my={8} mx={16} bg="green400">
-      <Text fontSize="3xl">{title}</Text>
-    </Div>
+    <View style={styles.item}>
+      <Text style={styles.itemText}>{title}</Text>
+    </View>
   );
 
   const renderItem = ({ item }) => <Item title={item.title} />;
   return (
-    <Div px={3} alignItems="center">
+    <View style={styles.container}>
       <FlatList
         data={DATA}
         renderItem={renderItem}
         ketyExtractor={(item) => item.id}
       />
       <ActionQueue />
-      <Div>
-        <Button onPress={buttonClickHandler} mt={5}>
+      <View>
+        <Button mode="contained" onPress={buttonClickHandler} style={styles.button}>
           Generate Random User Data
         </Button>
-      </Div>
-    </Div>
+      </View>
+    </View>
   );
 };
 
 export default RandomNameGenerator;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 3,
+    alignItems: 'center',
+  },
+  item: {
+    padding: 20,
+    marginVertical: 8,
+    marginHorizontal: 16,
+    backgroundColor: '#68d391',
+  },
+  itemText: {
+    fontSize: 24,
+  },
+  button: {
+    marginTop: 5,
+  },
+});

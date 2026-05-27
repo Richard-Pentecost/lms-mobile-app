@@ -1,6 +1,9 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useEffect } from 'react';
-import { Button, Div, Icon, Modal } from 'react-native-magnus';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Modal from 'react-native-modal';
 import { useDispatch, useSelector } from 'react-redux';
+import { Colours } from '../../constants/colours';
 import { clearErrors } from '../../features/data/dataSlice';
 import { updateData } from '../../features/data/dataThunk';
 import Header from '../ui/Header';
@@ -34,29 +37,42 @@ const EditDataModal = ({
 
   return (
     <Modal isVisible={showModal} useNativeDriver={true}>
-      <Div py={25}>
-        <Button
-          bg="gray400"
-          h={35}
-          w={35}
-          position="absolute"
-          top={10}
-          right={20}
+      <View style={styles.container}>
+        <Pressable
+          style={styles.closeButton}
           onPress={closeModal}
-          rounded="circle"
-          zIndex={1}
         >
-          <Icon color="gray900" name="close" h={17} w={15} />
-        </Button>
+          <Ionicons name="close" size={17} color={Colours.grey900} />
+        </Pressable>
         <Header>Edit Data</Header>
         <DataForm
           products={products}
           handleSubmit={updateDataHandler}
           data={data}
         />
-      </Div>
+      </View>
     </Modal>
   );
 };
 
 export default EditDataModal;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 25,
+    backgroundColor: 'white',
+    borderRadius: 8,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 10,
+    right: 20,
+    height: 35,
+    width: 35,
+    borderRadius: 18,
+    backgroundColor: Colours.grey400,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
+});

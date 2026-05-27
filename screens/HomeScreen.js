@@ -1,6 +1,7 @@
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useEffect, useState } from 'react';
-import { Button, Div } from 'react-native-magnus';
+import { StyleSheet, View } from 'react-native';
+import { Button } from 'react-native-paper';
 import { useDispatch, useSelector } from 'react-redux';
 import ToastManager, { Toast } from 'toastify-react-native';
 import { persistor } from '../app/store';
@@ -36,21 +37,18 @@ const HomeScreen = () => {
   );
 
   const showToast = () => {
-    console.log('***** show toast ******');
     Toast.success('On the home screen');
   };
 
   useEffect(() => {
-    console.log('**** show toast use effect ****');
     showToast();
   }, []);
+
   const getFarmsHandler = () => {
-    console.log('getFarmsHandler');
     dispatch(fetchActiveFarms());
   };
 
   const clearFarmsHandler = () => {
-    console.log('clearFarmsHandler');
     persistor.purge();
   };
 
@@ -68,7 +66,7 @@ const HomeScreen = () => {
   };
 
   return (
-    <Div px={25}>
+    <View style={styles.container}>
       <InternetConnectionBanner />
       <ToastManager position={0} />
       <SearchBar searchValue={search} setSearchValue={setSearch} />
@@ -80,19 +78,45 @@ const HomeScreen = () => {
         />
       )}
       {farms && <FarmList farms={filteredFarms} />}
-      <Div alignItems="center">
+      <View style={styles.queueContainer}>
         <ActionQueue />
-      </Div>
-      <Div row justifyContent="center">
-        <Button onPress={getFarmsHandler} bg={Colours.green500} mx={10}>
+      </View>
+      <View style={styles.buttonRow}>
+        <Button
+          mode="contained"
+          buttonColor={Colours.green500}
+          style={styles.button}
+          onPress={getFarmsHandler}
+        >
           Get Farms
         </Button>
-        <Button onPress={clearFarmsHandler} bg={Colours.red500} mx={10}>
+        <Button
+          mode="contained"
+          buttonColor={Colours.red500}
+          style={styles.button}
+          onPress={clearFarmsHandler}
+        >
           Remove Farms State
         </Button>
-      </Div>
-    </Div>
+      </View>
+    </View>
   );
 };
 
 export default HomeScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 25,
+  },
+  queueContainer: {
+    alignItems: 'center',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  button: {
+    marginHorizontal: 10,
+  },
+});

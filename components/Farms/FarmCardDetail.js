@@ -1,23 +1,36 @@
-import { Div, Icon, Text } from 'react-native-magnus';
+import { FontAwesome, Feather, Ionicons } from '@expo/vector-icons';
+import { StyleSheet, Text, View } from 'react-native';
 import { Colours } from '../../constants/colours';
 
+const iconSets = { FontAwesome, Feather, Ionicons };
+
 const FarmCardDetail = ({ children, icon, iconLibrary }) => {
+  const IconComponent = iconSets[iconLibrary] || FontAwesome;
   return (
-    <Div row pb={5}>
-      <Div w="15%">
-        <Icon
+    <View style={styles.row}>
+      <View style={styles.iconContainer}>
+        <IconComponent
           name={icon}
           size={16}
-          fontFamily={iconLibrary}
           color={Colours.grey100}
           testID="icon"
         />
-      </Div>
-      <Div>
+      </View>
+      <View>
         <Text>{children}</Text>
-      </Div>
-    </Div>
+      </View>
+    </View>
   );
 };
 
 export default FarmCardDetail;
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    paddingBottom: 5,
+  },
+  iconContainer: {
+    width: '15%',
+  },
+});

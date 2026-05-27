@@ -1,4 +1,5 @@
-import { Div, Text } from 'react-native-magnus';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Colours } from '../../constants/colours';
 import ListItem from '../ui/ListItem';
 
 const FarmInformation = ({ farm }) => {
@@ -15,17 +16,8 @@ const FarmInformation = ({ farm }) => {
 
   return (
     <>
-      <Div
-        m="lg"
-        p={10}
-        bg="white"
-        shadow="sm"
-        rounded="lg"
-        testID="farm-info-card"
-      >
-        <Text fontWeight="bold" fontSize="4xl" mt="md" mb="lg" color="gray900">
-          Farm Information
-        </Text>
+      <View style={styles.card} testID="farm-info-card">
+        <Text style={styles.heading}>Farm Information</Text>
         <ListItem
           icon="tractor-variant"
           label="Farm Name"
@@ -61,25 +53,10 @@ const FarmInformation = ({ farm }) => {
             {region.regionName}
           </ListItem>
         )}
-      </Div>
+      </View>
       {(accessCodes || comments) && (
-        <Div
-          m="lg"
-          p={10}
-          bg="white"
-          shadow="sm"
-          rounded="lg"
-          testID="other-information-card"
-        >
-          <Text
-            fontWeight="bold"
-            fontSize="4xl"
-            mt="md"
-            mb="lg"
-            color="gray900"
-          >
-            Other Information
-          </Text>
+        <View style={styles.card} testID="other-information-card">
+          <Text style={styles.heading}>Other Information</Text>
           {accessCodes && (
             <ListItem
               icon="unlock"
@@ -90,7 +67,6 @@ const FarmInformation = ({ farm }) => {
               {accessCodes}
             </ListItem>
           )}
-
           {comments && (
             <ListItem
               icon="comment-text-outline"
@@ -101,35 +77,51 @@ const FarmInformation = ({ farm }) => {
               {comments}
             </ListItem>
           )}
-        </Div>
+        </View>
       )}
-      <Div
-        m="lg"
-        p={10}
-        bg="white"
-        shadow="sm"
-        rounded="lg"
-        testID="products-card"
-      >
-        <Text fontWeight="bold" fontSize="4xl" mt="md" mb="lg" color="gray900">
-          Products
-        </Text>
-        <>
-          {products.map((product, index) => (
-            <ListItem
-              icon="flask-outline"
-              label={`Product ${index + 1}`}
-              iconLibrary="Ionicons"
-              key={product.productName}
-              bottomBorder={index !== products.length - 1}
-            >
-              {product.productName}
-            </ListItem>
-          ))}
-        </>
-      </Div>
+      <View style={styles.card} testID="products-card">
+        <Text style={styles.heading}>Products</Text>
+        {products.map((product, index) => (
+          <ListItem
+            icon="flask-outline"
+            label={`Product ${index + 1}`}
+            iconLibrary="Ionicons"
+            key={product.productName}
+            bottomBorder={index !== products.length - 1}
+          >
+            {product.productName}
+          </ListItem>
+        ))}
+      </View>
     </>
   );
 };
 
 export default FarmInformation;
+
+const styles = StyleSheet.create({
+  card: {
+    margin: 16,
+    padding: 10,
+    backgroundColor: 'white',
+    borderRadius: 8,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
+  },
+  heading: {
+    fontWeight: 'bold',
+    fontSize: 28,
+    marginTop: 8,
+    marginBottom: 16,
+    color: Colours.grey900,
+  },
+});
