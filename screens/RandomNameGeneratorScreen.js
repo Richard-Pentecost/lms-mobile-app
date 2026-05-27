@@ -1,18 +1,27 @@
-import { Div } from 'react-native-magnus';
+import { StyleSheet, View } from 'react-native';
 import Header from '../components/ui/Header';
 import InternetConnectionBanner from '../components/ui/InternetConnectionBanner';
 import RandomNameGenerator from '../components/ui/RandomNameGenerator';
 
 const RandomNameGeneratorScreen = () => {
   return (
-    <Div py={25}>
+    <View style={styles.container}>
       <Header>Random Name Generator</Header>
-      <Div px={25}>
+      <View style={styles.content}>
         <InternetConnectionBanner />
         <RandomNameGenerator />
-      </Div>
-    </Div>
+      </View>
+    </View>
   );
 };
 
 export default RandomNameGeneratorScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 25,
+  },
+  content: {
+    paddingHorizontal: 25,
+  },
+});

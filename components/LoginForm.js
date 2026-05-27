@@ -1,5 +1,6 @@
 import { useFormik } from 'formik';
-import { Button, Div, Input, Text } from 'react-native-magnus';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Button } from 'react-native-paper';
 import { Colours } from '../constants/colours';
 import { loginValidator } from '../utils/formValidators';
 
@@ -16,77 +17,121 @@ const LoginForm = ({ loginUser }) => {
   });
 
   return (
-    <Div m="lg">
-      <Text mt="2xl" color={Colours.grey900} fontWeight="bold" fontSize="6xl">
-        Login
-      </Text>
-      <Text color={Colours.grey500} mt="sm">
+    <View style={styles.container}>
+      <Text style={styles.title}>Login</Text>
+      <Text style={styles.subtitle}>
         Login to your account with your email and password
       </Text>
-      <Text fontSize="md" mt="2xl">
-        Email
-      </Text>
-      <Input
+      <Text style={styles.label}>Email</Text>
+      <TextInput
         testID="email"
-        mt="sm"
-        py="lg"
+        style={[
+          styles.input,
+          {
+            borderColor:
+              formik.touched.email && formik.errors.email
+                ? Colours.red500
+                : Colours.grey400,
+          },
+        ]}
         placeholder="Email address"
-        focusBorderColor={Colours.blue400}
         value={formik.values.email}
         onChangeText={formik.handleChange('email')}
         onBlur={formik.handleBlur('email')}
         autoCapitalize="none"
-        borderColor={
-          formik.touched.email && formik.errors.email
-            ? Colours.red500
-            : Colours.grey400
-        }
       />
-      <Div h={5}>
-        <Div position="absolute" top={0} zIndex={1}>
-          <Text color={Colours.red500} fontSize="md" mt="sm">
+      <View style={styles.errorWrapper}>
+        <View style={styles.errorAbsolute}>
+          <Text style={styles.errorText}>
             {formik.touched.email && formik.errors.email}
           </Text>
-        </Div>
-      </Div>
-      <Text fontSize="md" mt="xl">
-        Password
-      </Text>
-      <Input
+        </View>
+      </View>
+      <Text style={[styles.label, { marginTop: 24 }]}>Password</Text>
+      <TextInput
         testID="password"
-        mt="sm"
-        py="lg"
+        style={[
+          styles.input,
+          {
+            borderColor:
+              formik.touched.password && formik.errors.password
+                ? Colours.red500
+                : Colours.grey400,
+          },
+        ]}
         placeholder="Password"
         secureTextEntry
-        focusBorderColor={Colours.blue400}
         value={formik.values.password}
         onChangeText={formik.handleChange('password')}
         onBlur={formik.handleBlur('password')}
-        borderColor={
-          formik.touched.password && formik.errors.password
-            ? Colours.red500
-            : Colours.grey400
-        }
       />
-      <Div h={5}>
-        <Div position="absolute" top={0} zIndex={1}>
-          <Text color={Colours.red500} fontSize="md" mt="sm">
+      <View style={styles.errorWrapper}>
+        <View style={styles.errorAbsolute}>
+          <Text style={styles.errorText}>
             {formik.touched.password && formik.errors.password}
           </Text>
-        </Div>
-      </Div>
+        </View>
+      </View>
       <Button
         testID="submit"
-        block
-        py="lg"
-        mt="xl"
-        bg={Colours.green700}
+        mode="contained"
+        buttonColor={Colours.green700}
+        style={styles.button}
+        contentStyle={styles.buttonContent}
         onPress={formik.handleSubmit}
       >
         Submit
       </Button>
-    </Div>
+    </View>
   );
 };
 
 export default LoginForm;
+
+const styles = StyleSheet.create({
+  container: {
+    margin: 16,
+  },
+  title: {
+    marginTop: 32,
+    color: Colours.grey900,
+    fontWeight: 'bold',
+    fontSize: 36,
+  },
+  subtitle: {
+    color: Colours.grey500,
+    marginTop: 4,
+  },
+  label: {
+    fontSize: 14,
+    marginTop: 32,
+  },
+  input: {
+    marginTop: 4,
+    paddingVertical: 16,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderRadius: 6,
+    fontSize: 14,
+  },
+  errorWrapper: {
+    height: 5,
+  },
+  errorAbsolute: {
+    position: 'absolute',
+    top: 0,
+    zIndex: 1,
+  },
+  errorText: {
+    color: Colours.red500,
+    fontSize: 14,
+    marginTop: 4,
+  },
+  button: {
+    marginTop: 24,
+    borderRadius: 6,
+  },
+  buttonContent: {
+    paddingVertical: 8,
+  },
+});

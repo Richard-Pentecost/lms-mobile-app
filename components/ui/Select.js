@@ -1,6 +1,5 @@
 import { FontAwesome } from '@expo/vector-icons';
-import { StyleSheet } from 'react-native';
-import { Div, Text } from 'react-native-magnus';
+import { StyleSheet, Text, View } from 'react-native';
 import SelectDropdown from 'react-native-select-dropdown';
 import { Colours } from '../../constants/colours';
 
@@ -13,10 +12,8 @@ const Select = ({ label, field, products, errors, touched, formik }) => {
 
   return (
     <>
-      <Text fontSize="md" mt="lg">
-        {label}
-      </Text>
-      <Div testID="dropdown">
+      <Text style={styles.label}>{label}</Text>
+      <View testID="dropdown">
         <SelectDropdown
           data={products}
           onSelect={formik.handleChange(field)}
@@ -41,13 +38,11 @@ const Select = ({ label, field, products, errors, touched, formik }) => {
           rowStyle={styles.dropdownBoxRowStyle}
           rowTextStyle={styles.dropdownBoxRowTxtStyle}
         />
-      </Div>
+      </View>
       {touched && errors && (
-        <Div testID="error-container">
-          <Text color={Colours.red500} fontSize="md" mt="sm">
-            {errors}
-          </Text>
-        </Div>
+        <View testID="error-container">
+          <Text style={styles.error}>{errors}</Text>
+        </View>
       )}
     </>
   );
@@ -56,6 +51,15 @@ const Select = ({ label, field, products, errors, touched, formik }) => {
 export default Select;
 
 const styles = StyleSheet.create({
+  label: {
+    fontSize: 14,
+    marginTop: 16,
+  },
+  error: {
+    color: Colours.red500,
+    fontSize: 14,
+    marginTop: 4,
+  },
   dropdownBoxBtnStyle: {
     width: '100%',
     height: 40,
@@ -83,8 +87,5 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: Colours.grey900,
     textAlign: 'left',
-  },
-  dropdownInvalid: {
-    borderColor: Colours.red500,
   },
 });

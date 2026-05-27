@@ -7,7 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { Toggle } from 'react-native-magnus';
+import { Switch } from 'react-native-paper';
 import { ReduxNetworkProvider } from 'react-native-offline';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider, useDispatch, useSelector } from 'react-redux';
@@ -64,13 +64,11 @@ const AuthenticatedStack = ({ toggle, toggleHandler }) => {
         headerRight: () => (
           <>
             <ConnectivityDot connected={connected} />
-            <Toggle
-              on={toggle}
-              onPress={toggleHandler}
-              mr={20}
-              bg={Colours.red500}
-              h={20}
-              w={40}
+            <Switch
+              value={toggle}
+              onValueChange={toggleHandler}
+              color={Colours.red500}
+              style={{ marginRight: 20 }}
             />
             <IconButton
               icon={'sign-out'}

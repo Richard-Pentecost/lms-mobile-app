@@ -1,6 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
-import { FlatList } from 'react-native';
-import { Div } from 'react-native-magnus';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { selectedFarm } from '../../features/farms/farmsSlice';
 import FarmCard from './FarmCard';
@@ -24,7 +23,7 @@ const FarmList = ({ farms }) => {
   };
 
   return (
-    <Div py={10}>
+    <View style={styles.container}>
       <FlatList
         columnWrapperStyle={{ justifyContent: 'space-between' }}
         numColumns={2}
@@ -32,8 +31,14 @@ const FarmList = ({ farms }) => {
         keyExtractor={(item) => item.uuid}
         renderItem={renderFarmCard}
       />
-    </Div>
+    </View>
   );
 };
 
 export default FarmList;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: 10,
+  },
+});

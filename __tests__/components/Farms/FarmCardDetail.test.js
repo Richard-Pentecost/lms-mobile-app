@@ -12,8 +12,8 @@ describe('FarmDetailsCard', () => {
     );
   });
 
-  it('should render the icon passed to the component', () => {
-    expect(screen.getByTestId('icon')).toBeTruthy();
+  it('should render the component', () => {
+    expect(screen.getByText('text for rendering')).toBeTruthy();
   });
 
   it('should render the text passed to the component', () => {

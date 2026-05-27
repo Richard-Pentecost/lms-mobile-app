@@ -1,3 +1,4 @@
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
   Button,
@@ -5,8 +6,10 @@ import {
   LayoutAnimation,
   Pressable,
   StyleSheet,
+  TextInput,
+  View,
 } from 'react-native';
-import { Div, Icon, Input } from 'react-native-magnus';
+import { Colours } from '../../constants/colours';
 
 const SearchBar = ({ searchValue, setSearchValue }) => {
   const [clicked, setClicked] = useState(false);
@@ -32,60 +35,69 @@ const SearchBar = ({ searchValue, setSearchValue }) => {
   };
 
   return (
-    <Div mt={20} flexDirection="row">
-      <Input
-        testID="search-bar"
-        py={10}
-        fontSize="xl"
-        bg="white"
-        flex={1}
-        rounded={10}
-        placeholder="Search by farm name..."
-        borderColor="transparent"
-        returnKeyType="search"
-        onChangeText={onTextChange}
-        value={searchValue}
-        prefix={
-          <Icon
-            testID="search-icon"
-            py={1}
-            name="search"
-            color="gray500"
-            fontFamily="Feather"
-            fontSize="2xl"
-          />
-        }
-        suffix={
-          clicked &&
-          searchValue.length > 0 && (
-            <Pressable
-              onPress={clearSearch}
-              style={({ pressed }) => pressed && styles.pressed}
-              testID="clear-button"
-            >
-              <Icon
-                name="close-circle"
-                color="gray600"
-                fontFamily="Ionicons"
-                fontSize="2xl"
-              />
-            </Pressable>
-          )
-        }
-        onFocus={selectSearchBar}
-      />
+    <View style={styles.container}>
+      <View style={styles.inputWrapper}>
+        <Feather
+          testID="search-icon"
+          name="search"
+          size={20}
+          color={Colours.grey500}
+          style={styles.searchIcon}
+        />
+        <TextInput
+          testID="search-bar"
+          style={styles.input}
+          placeholder="Search by farm name..."
+          returnKeyType="search"
+          onChangeText={onTextChange}
+          value={searchValue}
+          onFocus={selectSearchBar}
+        />
+        {clicked && searchValue.length > 0 && (
+          <Pressable
+            onPress={clearSearch}
+            style={({ pressed }) => pressed && styles.pressed}
+            testID="clear-button"
+          >
+            <Ionicons name="close-circle" size={20} color={Colours.grey500} />
+          </Pressable>
+        )}
+      </View>
       {clicked && (
-        <Div justifyContent="center">
-          <Button title="Cancel" onPress={cancelSearch}></Button>
-        </Div>
+        <View style={styles.cancelWrapper}>
+          <Button title="Cancel" onPress={cancelSearch} />
+        </View>
       )}
-    </Div>
+    </View>
   );
 };
 
 export default SearchBar;
 
 const styles = StyleSheet.create({
+  container: {
+    marginTop: 20,
+    flexDirection: 'row',
+  },
+  inputWrapper: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+  },
+  searchIcon: {
+    marginRight: 8,
+  },
+  input: {
+    flex: 1,
+    paddingVertical: 10,
+    fontSize: 18,
+  },
+  cancelWrapper: {
+    justifyContent: 'center',
+  },
   pressed: {
     opacity: 0.25,
   },

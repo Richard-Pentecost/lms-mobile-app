@@ -1,20 +1,24 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { API_URL } from 'react-native-dotenv';
-import { getToken } from '../../utils/tokenManager';
+import { getValidToken } from '../../utils/tokenManager';
 
 export const addDataCreatorFn = createAsyncThunk(
   'data/ADD_DATA',
   async ({ data, previousData }, { rejectWithValue }) => {
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const previousDataUuid = previousData.length > 0 && previousData[0].uuid;
       const { farmFk: farmId } = data;
-      const headers = { Authorization: await getToken() };
-      await axios.post(
-        `${API_URL}/farms/${farmId}/data`,
-        { data, previousDataUuid },
-        { headers }
-      );
+      const response = await fetch(`${API_URL}/farms/${farmId}/data`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: token,
+        },
+        body: JSON.stringify({ data, previousDataUuid }),
+      });
+      if (!response.ok) throw new Error('Failed to add data');
       return;
     } catch (error) {
       console.error(error);
@@ -30,9 +34,9 @@ export const addData = (data) => {
       interceptInOffline: true,
       meta: {
         ...(addDataCreatorFn.meta || {}),
-        name: 'addData' + Math.random(),
+        name: 'addData',
         retry: true,
-        args: [],
+        args: [data],
       },
     });
   }
@@ -44,13 +48,21 @@ export const updateDataCreatorFn = createAsyncThunk(
   async ({ data, dataId, previousData }, { rejectWithValue }) => {
     const previousDataUuid = previousData?.uuid;
     try {
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
       const { farmFk: farmId } = data;
-      const headers = { Authorization: await getToken() };
-      await axios.patch(
+      const response = await fetch(
         `${API_URL}/farms/${farmId}/data/${dataId}`,
-        { data, previousDataUuid },
-        { headers }
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: token,
+          },
+          body: JSON.stringify({ data, previousDataUuid }),
+        }
       );
+      if (!response.ok) throw new Error('Failed to update data');
       return;
     } catch (error) {
       console.error(error);
@@ -66,44 +78,29 @@ export const updateData = (data) => {
       interceptInOffline: true,
       meta: {
         ...(updateDataCreatorFn.meta || {}),
-        name: 'updateData' + Math.random(),
+        name: 'updateData',
         retry: true,
-        args: [],
+        args: [data],
       },
     });
   }
   return createOfflineThunk();
 };
 
-// export const updateData = createAsyncThunk(
-//   'data/UPDATE_DATA',
-//   async ({ data, dataId, previousData }, { rejectWithValue }) => {
-//     const previousDataUuid = previousData?.uuid;
-
-//     try {
-//       const { farmFk: farmId } = data;
-//       const headers = { Authorization: await getToken() };
-//       await axios.patch(
-//         `${API_URL}/farms/${farmId}/data/${dataId}`,
-//         { data, previousDataUuid },
-//         { headers }
-//       );
-//       return;
-//     } catch (err) {
-//       console.error('ERROR:', err);
-//       return rejectWithValue('There was an error updating data');
-//     }
-//   }
-// );
-
 export const deleteData = createAsyncThunk(
   'data/DELETE_DATA',
   async ({ farmId, dataId }, { rejectWithValue }) => {
     try {
-      const headers = { Authorization: await getToken() };
-      await axios.delete(`${API_URL}/farms/${farmId}/data/${dataId}`, {
-        headers,
-      });
+      const token = await getValidToken();
+      if (!token) return rejectWithValue('Session expired, please log in again');
+      const response = await fetch(
+        `${API_URL}/farms/${farmId}/data/${dataId}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: token },
+        }
+      );
+      if (!response.ok) throw new Error('Failed to delete data');
       return;
     } catch (error) {
       console.error(error);

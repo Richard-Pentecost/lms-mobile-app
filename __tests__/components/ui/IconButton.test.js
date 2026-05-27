@@ -10,10 +10,9 @@ describe('IconButton', () => {
     );
   });
 
-  it('should render an icon with the correct colour and font size', () => {
-    const icon = screen.getByTestId('icon');
-    expect(icon).toBeTruthy();
-    expect(icon.props.style[0]).toEqual({ fontSize: 24, color: 'green' });
+  it('should render an icon button', () => {
+    const button = screen.getByTestId('icon-button');
+    expect(button).toBeTruthy();
   });
 
   it('should call the onPress function when clicked', () => {

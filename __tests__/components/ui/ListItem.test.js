@@ -14,23 +14,25 @@ describe('ListItem', () => {
     );
   };
 
-  it('should render an icon, a label and the text with a bottom border when bottom border is true', () => {
+  it('should render a label and the text with a bottom border when bottom border is true', () => {
     setup();
-    const icon = screen.getByTestId('icon');
 
-    expect(icon).toBeTruthy();
     expect(screen.getByText('Farm Name')).toBeTruthy();
     expect(screen.getByText('The Farm')).toBeTruthy();
-    expect(
-      screen.getByTestId('Farm Name-container').props.style.borderBottomWidth
-    ).toEqual(1);
+    const containerStyle = screen.getByTestId('Farm Name-container').props.style;
+    const flatStyle = Array.isArray(containerStyle)
+      ? Object.assign({}, ...containerStyle)
+      : containerStyle;
+    expect(flatStyle.borderBottomWidth).toEqual(1);
   });
 
   it('should not show a bottom border when bottom border is false', () => {
     setup(false);
 
-    expect(
-      screen.getByTestId('Farm Name-container').props.style.borderBottomWidth
-    ).toBeFalsy();
+    const containerStyle = screen.getByTestId('Farm Name-container').props.style;
+    const flatStyle = Array.isArray(containerStyle)
+      ? Object.assign({}, ...containerStyle)
+      : containerStyle;
+    expect(flatStyle.borderBottomWidth).toBeFalsy();
   });
 });

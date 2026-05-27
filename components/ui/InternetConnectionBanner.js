@@ -1,24 +1,43 @@
-import { Div, Text } from 'react-native-magnus';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
 const InternetConnectionBanner = () => {
   const isOnline = useSelector((state) => state.network.isConnected);
 
   return (
-    <Div
-      mt={10}
-      row
-      w="100%"
-      borderWidth={1}
-      borderColor={isOnline ? 'green300' : 'red300'}
-      bg={isOnline ? 'green100' : 'red100'}
-      rounded="md"
+    <View
+      style={[
+        styles.container,
+        isOnline ? styles.online : styles.offline,
+      ]}
     >
-      <Text p={10} fontWeight="bold">
+      <Text style={styles.text}>
         The application is {isOnline ? 'Online' : 'Offline'}
       </Text>
-    </Div>
+    </View>
   );
 };
 
 export default InternetConnectionBanner;
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 10,
+    flexDirection: 'row',
+    width: '100%',
+    borderWidth: 1,
+    borderRadius: 8,
+  },
+  online: {
+    borderColor: '#68d391',
+    backgroundColor: '#c6f6d5',
+  },
+  offline: {
+    borderColor: '#fc8181',
+    backgroundColor: '#fed7d7',
+  },
+  text: {
+    padding: 10,
+    fontWeight: 'bold',
+  },
+});

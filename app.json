@@ -25,6 +25,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "newArchEnabled": true,
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      "expo-splash-screen",
+      "expo-status-bar"
+    ]
   }
 }

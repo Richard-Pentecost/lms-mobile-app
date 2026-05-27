@@ -49,9 +49,11 @@ describe('DatePicker', () => {
     setup();
 
     expect(screen.queryByTestId('error-container')).toBeFalsy();
-    expect(
-      screen.getByTestId('datePicker-container').props.style.borderColor
-    ).toEqual(Colours.grey400);
+    const containerStyle = screen.getByTestId('datePicker-container').props.style;
+    const flatStyle = Array.isArray(containerStyle)
+      ? Object.assign({}, ...containerStyle)
+      : containerStyle;
+    expect(flatStyle.borderColor).toEqual(Colours.grey400);
   });
 
   it('should not render an error message if the errors props is blank', () => {
@@ -65,8 +67,10 @@ describe('DatePicker', () => {
 
     expect(screen.getByTestId('error-container')).toBeTruthy();
     expect(screen.getByText('There is an error')).toBeTruthy();
-    expect(
-      screen.getByTestId('datePicker-container').props.style.borderColor
-    ).toEqual(Colours.red500);
+    const containerStyle = screen.getByTestId('datePicker-container').props.style;
+    const flatStyle = Array.isArray(containerStyle)
+      ? Object.assign({}, ...containerStyle)
+      : containerStyle;
+    expect(flatStyle.borderColor).toEqual(Colours.red500);
   });
 });

@@ -1,11 +1,9 @@
-import { Text } from 'react-native-magnus';
+import { Text } from 'react-native';
 import { useSelector } from 'react-redux';
 import { getNetworkActionQueue } from '../../features/randomNames/randomNamesSlice';
 
 const ActionQueue = () => {
   const actionQueue = useSelector(getNetworkActionQueue);
-  // console.log('*********** ACTION QUEUE **********');
-  // console.log(actionQueue);
   return (
     <>
       <Text>Action Queue:</Text>

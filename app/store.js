@@ -21,11 +21,10 @@ import dataReducer from '../features/data/dataSlice';
 import farmsReducer from '../features/farms/farmsSlice';
 import randomNamesReducer from '../features/randomNames/randomNamesSlice';
 import regionsReducer from '../features/regions/regionsSlice';
+import { actions } from './actionRegistry';
 
 const networkTransform = createTransform(
-  (inboundState, key) => {
-    console.log('**** INBOUND STATE ****');
-    console.log(inboundState);
+  (inboundState) => {
     const actionQueue = [];
 
     inboundState.actionQueue.forEach((action) => {
@@ -41,15 +40,17 @@ const networkTransform = createTransform(
 
     return { ...inboundState, actionQueue };
   },
-  (outboundState, key) => {
-    console.log('**** OUTBOUND STATE ****');
-    console.log(outboundState);
+  (outboundState) => {
     const actionQueue = [];
 
     outboundState.actionQueue.forEach((action) => {
       if (action.function) {
         const actionFunction = actions[action.function];
-        actionQueue.push(actionFunction(...action.args));
+        if (actionFunction) {
+          actionQueue.push(actionFunction(...action.args));
+        } else {
+          console.warn(`Unknown offline action: ${action.function}`);
+        }
       } else {
         actionQueue.push(action);
       }
@@ -64,10 +65,14 @@ const networkTransform = createTransform(
 const comparisonFn = (action, actionQueue) => {
   if (typeof action === 'function') {
     return actionQueue.find((queued) => {
-      return (
-        action.meta.name === queued.meta?.name &&
-        action.meta.args.id === queued.meta?.args.id
-      );
+      if (action.meta.name !== queued.meta?.name) return false;
+      const actionArgs = action.meta.args?.[0];
+      const queuedArgs = queued.meta?.args?.[0];
+      if (actionArgs?.dataId && queuedArgs?.dataId) {
+        return actionArgs.dataId === queuedArgs.dataId;
+      }
+      if (!actionArgs && !queuedArgs) return true;
+      return false;
     });
   }
   return undefined;

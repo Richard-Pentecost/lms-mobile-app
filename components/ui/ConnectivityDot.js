@@ -1,5 +1,5 @@
 import { Octicons } from '@expo/vector-icons';
-import { Text } from 'react-native-magnus';
+import { StyleSheet, Text } from 'react-native';
 import { Colours } from '../../constants/colours';
 
 const ConnectivityDot = ({ connected }) => {
@@ -10,9 +10,15 @@ const ConnectivityDot = ({ connected }) => {
         color={connected ? Colours.green700 : Colours.red500}
         size={16}
       />
-      <Text ml={5}>{connected ? 'Online' : 'Offline'}</Text>
+      <Text style={styles.text}>{connected ? 'Online' : 'Offline'}</Text>
     </>
   );
 };
 
 export default ConnectivityDot;
+
+const styles = StyleSheet.create({
+  text: {
+    marginLeft: 5,
+  },
+});

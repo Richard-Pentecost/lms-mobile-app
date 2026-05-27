@@ -2,6 +2,9 @@ import { render, screen } from '@testing-library/react-native';
 import FarmInformation from '../../../components/Farm/FarmInformation';
 import { farm } from '../../../test-utils/data-factory';
 
+const flattenStyle = (style) =>
+  Array.isArray(style) ? Object.assign({}, ...style) : style;
+
 describe('FarmInformation', () => {
   let farmInfo;
   const setup = (farmOptions = {}) => {
@@ -51,19 +54,19 @@ describe('FarmInformation', () => {
     it('should render the bottom border on contact number when there is region information', () => {
       setup({ region: true });
 
-      expect(
+      const style = flattenStyle(
         screen.getByTestId('Contact Number-container').props.style
-          .borderBottomWidth
-      ).toEqual(1);
+      );
+      expect(style.borderBottomWidth).toEqual(1);
     });
 
     it('should not render the bottom border on contact number when there is no region information', () => {
       setup();
 
-      expect(
+      const style = flattenStyle(
         screen.getByTestId('Contact Number-container').props.style
-          .borderBottomWidth
-      ).toBeFalsy();
+      );
+      expect(style.borderBottomWidth).toBeFalsy();
     });
   });
 
@@ -73,10 +76,10 @@ describe('FarmInformation', () => {
 
       expect(screen.getByText('Code')).toBeTruthy();
       expect(screen.getByText('some comment')).toBeTruthy();
-      expect(
+      const style = flattenStyle(
         screen.getByTestId('Access Codes-container').props.style
-          .borderBottomWidth
-      ).toEqual(1);
+      );
+      expect(style.borderBottomWidth).toEqual(1);
     });
 
     it('should show the access codes and not the comments when there are access codes but not comments in the farm information', () => {
@@ -84,10 +87,10 @@ describe('FarmInformation', () => {
 
       expect(screen.getByText('Code')).toBeTruthy();
       expect(screen.queryByText('Comments')).toBeFalsy();
-      expect(
+      const style = flattenStyle(
         screen.getByTestId('Access Codes-container').props.style
-          .borderBottomWidth
-      ).toBeFalsy();
+      );
+      expect(style.borderBottomWidth).toBeFalsy();
     });
 
     it('should show the comments and not the access codes when there are comments but not access codes in the farm information', () => {
@@ -111,10 +114,10 @@ describe('FarmInformation', () => {
       setup();
 
       const noOfProducts = farmInfo.products.length;
-      expect(
+      const style = flattenStyle(
         screen.getByTestId(`Product ${noOfProducts}-container`).props.style
-          .borderBottomWidth
-      ).toBeFalsy();
+      );
+      expect(style.borderBottomWidth).toBeFalsy();
     });
   });
 });
