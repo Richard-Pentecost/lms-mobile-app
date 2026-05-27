@@ -29,7 +29,7 @@ Store configured in `app/store.js` with redux-persist (AsyncStorage) and react-n
 
 ### Offline Support (react-native-offline)
 
-Async thunks that should work offline are wrapped with `interceptInOffline: true` and `meta.retry: true`. When offline, these actions queue in `network.actionQueue` and replay when connectivity returns. The `networkTransform` in `store.js` handles persisting/rehydrating the queue.
+Async thunks that should work offline are wrapped with `interceptInOffline: true` and `meta.retry: true`. When offline, these actions queue in `network.actionQueue` and replay when connectivity returns. The `networkTransform` in `store.js` handles persisting/rehydrating the queue. Action registry in `app/actionRegistry.js` maps action names to functions for deserialization.
 
 ### Navigation (@react-navigation)
 
@@ -55,9 +55,15 @@ Formik + Yup validation schemas defined in `utils/formValidators.js`.
 - **Mocks**: `__mocks__/` directory for AsyncStorage etc.
 - **Test files**: `__tests__/` directory mirrors source structure
 
+### UI Components
+
+Uses plain React Native (View, Text, TextInput, Pressable) + StyleSheet for layout and styling. react-native-paper for interactive components (Button, Switch, Menu, DataTable). @expo/vector-icons for icons. Spacing/font size constants in `constants/spacing.js`.
+
 ## Key Conventions
 
 - Colors centralized in `constants/colours.js` — use these constants, don't hardcode hex values
+- Spacing scales in `constants/spacing.js` — use for consistent margins/padding
 - Data table column config in `constants/dataTableConstants.js`
 - Environment variables via react-native-dotenv (`.env` for dev, `.env.test` for tests)
 - Prettier configured with single quotes (`.prettierrc`)
+- Token-authenticated thunks use `getValidToken()` from `utils/tokenManager.js` which rejects if expired
